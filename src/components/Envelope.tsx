@@ -1,13 +1,15 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { names } from "@/config/wedding";
 import "./envelope.css";
 
-export default function Envelope() {
+export default function Envelope({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [opening, setOpening] = useState(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = dialog.current!;
+    // The server paints the open cover. Promote it to a modal before paint.
+    node.removeAttribute("open");
     if (!location.hash) node.showModal();
     return () => node.close();
   }, []);
@@ -21,6 +23,7 @@ export default function Envelope() {
   return (
     <>
       <dialog
+        open
         ref={dialog}
         aria-label="Wedding invitation"
         className="letter"
@@ -89,6 +92,7 @@ export default function Envelope() {
           </span>
         </button>
       </dialog>
+      {children}
       <button
         className="label mt-6 block mx-auto p-4"
         onClick={() => dialog.current?.showModal()}

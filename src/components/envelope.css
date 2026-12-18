@@ -12,6 +12,14 @@ body:has(.letter[open]) {
   background: transparent;
   overflow: hidden;
 }
+.letter {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  z-index: 100;
+  height: 100vh;
+  height: 100dvh;
+}
 .letter::backdrop {
   background: transparent;
 }

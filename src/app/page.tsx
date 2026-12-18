@@ -96,59 +96,60 @@ export default function Home() {
   return (
     <div className="album" id="album">
       <div className="stationery">
-        <main className="inside">
-          <Portrait />
-          <section className="leaf floral" id="day">
-            <p className="label">Mark your calendar</p>
-            <h2 className="script">Save the Date</h2>
-            <DateReveal date={start} zone={w.timeZone} />
-          </section>
-          <section className="leaf" id="invitation">
-            <p lang="ar" dir="rtl">
-              {w.invitation.opening}
-            </p>
-            <Reveal>
-              <blockquote>{w.invitation.verse}</blockquote>
-              <p className="label">{w.invitation.source}</p>
-            </Reveal>
-            <p>{w.invitation.message}</p>
-          </section>
-          <section className="leaf floral" id="gallery">
-            <p className="label">Our memories</p>
-            <h2 className="script">Little Moments</h2>
-            <Gallery photos={w.gallery} />
-          </section>
-          <section className="leaf" id="couple">
-            <p className="label">Together with our families</p>
-            {w.partners.map((p, i) => (
-              <Reveal key={p.name}>
-                {i === 1 && <Heart className="mx-auto mb-6" size={18} />}
-                <h2 className="script">{p.name}</h2>
-                <p className="label">{p.role}</p>
+        <Envelope>
+          <main className="inside">
+            <Portrait />
+            <section className="leaf floral" id="day">
+              <p className="label">Mark your calendar</p>
+              <h2 className="script">Save the Date</h2>
+              <DateReveal date={start} zone={w.timeZone} />
+            </section>
+            <section className="leaf" id="invitation">
+              <p lang="ar" dir="rtl">
+                {w.invitation.opening}
+              </p>
+              <Reveal>
+                <blockquote>{w.invitation.verse}</blockquote>
+                <p className="label">{w.invitation.source}</p>
               </Reveal>
-            ))}
-            <p>
-              {format(start, w.timeZone)}
-              <br />
-              {format(start, w.timeZone, true).toUpperCase()}
-              <br />
-              {address}
-            </p>
-          </section>
-          <Schedule />
-          <Venue />
-        </main>
-        <footer className="closing">
-          <h2 className="script">A Little Note</h2>
-          <div className="note">
-            <p>{w.thanks}</p>
-            <p className="script">{names}</p>
-          </div>
-          <a href="#album" className="label inline-block p-4">
-            Back to top
-          </a>
-        </footer>
-        <Envelope />
+              <p>{w.invitation.message}</p>
+            </section>
+            <section className="leaf floral" id="gallery">
+              <p className="label">Our memories</p>
+              <h2 className="script">Little Moments</h2>
+              <Gallery photos={w.gallery} />
+            </section>
+            <section className="leaf" id="couple">
+              <p className="label">Together with our families</p>
+              {w.partners.map((p, i) => (
+                <Reveal key={p.name}>
+                  {i === 1 && <Heart className="mx-auto mb-6" size={18} />}
+                  <h2 className="script">{p.name}</h2>
+                  <p className="label">{p.role}</p>
+                </Reveal>
+              ))}
+              <p>
+                {format(start, w.timeZone)}
+                <br />
+                {format(start, w.timeZone, true).toUpperCase()}
+                <br />
+                {address}
+              </p>
+            </section>
+            <Schedule />
+            <Venue />
+          </main>
+          <footer className="closing">
+            <h2 className="script">A Little Note</h2>
+            <div className="note">
+              <p>{w.thanks}</p>
+              <p className="script">{names}</p>
+            </div>
+            <a href="#album" className="label inline-block p-4">
+              Back to top
+            </a>
+          </footer>
+        </Envelope>
       </div>
     </div>
   );
