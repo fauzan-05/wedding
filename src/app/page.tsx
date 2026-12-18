@@ -150,6 +150,10 @@ export default function Home() {
                     </Reveal>
                   ) : null,
                 )}
+                <p className="mt-2 max-w-[72cqw] text-balance italic">
+                  With joyful hearts, we invite you to celebrate the wedding of
+                  our children, {names}.
+                </p>
               </section>
             )}
             <Schedule />
