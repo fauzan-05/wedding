@@ -44,7 +44,6 @@ body:has(.letter[open]) {
 }
 .album > .stationery {
   height: auto;
-  background: var(--color-cream);
   box-shadow: 0 20px 80px #38200855;
 }
 

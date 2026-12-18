@@ -6,6 +6,10 @@
   --color-gold: #ebce97;
   --color-bronze: #805f34;
 }
+:root {
+  color-scheme: only light;
+  background: var(--color-cream);
+}
 body {
   background: var(--color-cream);
   color: var(--color-ink);
