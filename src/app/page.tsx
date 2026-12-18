@@ -136,6 +136,22 @@ export default function Home() {
                 {address}
               </p>
             </section>
+            {w.partners.some((partner) => partner.parents) && (
+              <section className="leaf" id="families">
+                <h2 className="script">Our Families</h2>
+                {w.partners.map(({ name, role, parents }) =>
+                  parents ? (
+                    <Reveal key={name}>
+                      <h3 className="label text-bronze">{role}&rsquo;s parents</h3>
+                      <p className="display mt-3 text-[7cqw]">
+                        {parents.father} <i className="text-bronze">&amp;</i>{" "}
+                        {parents.mother}
+                      </p>
+                    </Reveal>
+                  ) : null,
+                )}
+              </section>
+            )}
             <Schedule />
             <Venue />
           </main>

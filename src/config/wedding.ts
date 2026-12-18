@@ -17,11 +17,13 @@ export const wedding: Wedding = {
     {
       name: "Adhil Sinan",
       role: "Groom",
+      parents: { father: "Sidheeq", mother: "Benzy" },
       photo: { ...winter, alt: "Boy in a green sweater" },
     },
     {
       name: "Fathima Fidha",
       role: "Bride",
+      parents: { father: "Moideen", mother: "Saleena" },
       photo: { ...winter, alt: "Girl in a red sweater" },
     },
   ],

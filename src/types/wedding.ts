@@ -1,5 +1,10 @@
 export type Photo = { src: string; alt: string };
-type Partner = { name: string; role: "Bride" | "Groom"; photo: Photo };
+type Partner = {
+  name: string;
+  role: "Bride" | "Groom";
+  photo: Photo;
+  parents?: { father: string; mother: string };
+};
 export type Wedding = {
   partners: [Partner, Partner];
   hero: Photo;
