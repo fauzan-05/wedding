@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@theme {
+  --color-cream: #fcf8ef;
+  --color-ink: #36291f;
+  --color-sand: #f1e8d9;
+  --color-gold: #ebce97;
+  --color-bronze: #805f34;
+}
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font:
+    16px/1.7 Arial,
+    "Noto Sans Malayalam",
+    sans-serif;
+}
+h1,
+h2,
+h3,
+.display {
+  font-family: "Times New Roman", "Noto Serif Malayalam", serif;
+  line-height: 1.04;
+  font-weight: 400;
+}
+h2 {
+  font-size: clamp(2.6rem, 5vw, 5rem);
+  letter-spacing: -0.045em;
+}
+h3 {
+  font-size: 2rem;
+}
+.label,
+.button {
+  font:
+    600 0.7rem/1.5 Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1rem 1.6rem;
+  border-radius: 4rem;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  transition: opacity 0.25s;
+}
+button {
+  cursor: pointer;
+}
+.button:hover {
+  opacity: 0.85;
+}
+.cover {
+  background: linear-gradient(
+    0deg,
+    #120f08 30%,
+    #120f08b5 41%,
+    transparent 76%,
+    #120f0877
+  );
+}
+.invite {
+  animation: open 1.2s ease-out;
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@media (min-width: 768px) {
+  .cover {
+    background:
+      linear-gradient(90deg, #100e07 48%, transparent 62%),
+      linear-gradient(#100e07bb, transparent 22%, transparent 78%, #100e0766);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

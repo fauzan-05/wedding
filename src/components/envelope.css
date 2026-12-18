@@ -1,0 +1,152 @@
+html:has(.letter[open]),
+body:has(.letter[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.letter,
+.cover-button {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  overflow: hidden;
+}
+.letter::backdrop {
+  background: transparent;
+}
+.cover-button {
+  display: block;
+  touch-action: pinch-zoom;
+  user-select: none;
+}
+.album,
+.cover-button {
+  background:
+    url("/paper.svg"), linear-gradient(125deg, #ae9578, #f5ede1 40%, #c4ad90);
+}
+.cover-button[data-opening="true"] {
+  background: transparent;
+}
+.stationery {
+  display: block;
+  width: min(100%, 62svh);
+  margin: auto;
+  overflow: hidden;
+}
+.album > .stationery {
+  height: auto;
+  background: var(--color-cream);
+  box-shadow: 0 20px 80px #38200855;
+}
+
+.stationery {
+  position: relative;
+  height: 100%;
+  container-type: inline-size;
+  text-align: center;
+}
+.script {
+  font:
+    400 10cqw/1.2 "Great Vibes",
+    cursive;
+}
+.folds,
+.kraft,
+.kraft span,
+.charcoal {
+  position: absolute;
+  inset: 0;
+}
+.folds {
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px #28170699);
+}
+.kraft {
+  background: url("/paper.svg"), #b49978;
+  filter: drop-shadow(3px 0 4px #24170866);
+}
+.kraft span:first-child {
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 0 79%);
+  background: linear-gradient(144deg, #dec9ae, #aa8964);
+}
+.kraft span:last-child {
+  clip-path: polygon(0 0, 100% 0, 100% 22%, 0 76%);
+  background: url("/paper.svg"), #d8bea0;
+}
+.kraft:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/paper.svg"), #c8ae8c;
+  clip-path: polygon(0 4%, 100% 73%, 100% 100%, 0 100%);
+}
+.charcoal {
+  background:
+    linear-gradient(100deg, #14111299, #141112dd), url("/paper.svg"), #312a28;
+  clip-path: polygon(46% 47%, 100% 11%, 100% 83%);
+  filter: brightness(0.94);
+}
+.wax {
+  position: absolute;
+  left: 46%;
+  top: 47%;
+  width: 27%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 47% 52% 49% 46%;
+  background: conic-gradient(
+    #b68039,
+    #ffe4a1,
+    #89501c,
+    #ebba66,
+    #77421c,
+    #b68039
+  );
+  box-shadow:
+    0 5px 9px #170b02a8,
+    inset 0 2px 3px #ffedb9;
+  padding: 7px;
+  color: #694014;
+}
+.wax svg {
+  width: 100%;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #91602c, #e8bd72 55%, #a26e36);
+  box-shadow:
+    inset 1px 3px 6px #472910,
+    0 1px 1px #ffe9ac;
+  filter: drop-shadow(0 1px 1px #ffdf9c);
+}
+.letter-caption {
+  font: 5.6cqw/1.45 Georgia, serif;
+  position: absolute;
+  width: 100%;
+}
+.letter-caption {
+  left: 0;
+  bottom: 9%;
+  color: #302115;
+}
+.letter-caption .script {
+  font-size: 7.7cqw;
+  margin-bottom: 1rem;
+}
+[data-opening="true"] :is(.wax, .charcoal) {
+  transform: translateX(103cqw);
+  animation: unfold 2.8s cubic-bezier(0.45, 0, 0.4, 1) both;
+}
+[data-opening="true"] .kraft {
+  transform: translateX(-103%);
+  animation: unfold 2.8s ease-in-out 0.2s both;
+}
+@keyframes unfold {
+  from {
+    transform: translateX(0);
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  .stationery {
+    width: 100%;
+  }
+}
